@@ -1,11 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
-import "./globals.css";
+import { Raleway } from "next/font/google";
+import "./styles/base.css";
+import "./styles/hero.css";
+import "./styles/work.css";
+import "./styles/capabilities.css";
+import "./styles/contact-footer.css";
+import "./styles/proposal-modal.css";
+import "./styles/small-screens.css";
 
-// Raleway, self-hosted so the first paint never waits on a font CDN.
-const raleway = localFont({
-  src: "./fonts/raleway-latin.woff2",
-  weight: "200 900",
+// Raleway, self-hosted by the build so the first paint never waits on a font CDN.
+const raleway = Raleway({
+  subsets: ["latin"],
+  weight: ["200", "300", "400", "500", "600", "700", "800", "900"],
   style: "normal",
   variable: "--font-raleway",
   display: "swap",
